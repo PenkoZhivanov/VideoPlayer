@@ -1,0 +1,46 @@
+﻿<Window x:Class="VideoPlayer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:libvlc="clr-namespace:LibVLCSharp.WPF;assembly=LibVLCSharp.WPF"
+        Title="VideoPlayer" Height="550" Width="900" Closed="Window_Closed"
+        Background="#FF1E1E1E" Foreground="White"
+        AllowDrop="True" Drop="Window_Drop" DragOver="Window_DragOver"
+        KeyDown="Window_KeyDown">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Background="Black" MouseLeftButtonDown="Video_MouseLeftButtonDown">
+            <Grid>
+                <libvlc:VideoView x:Name="VideoView"/>
+                <TextBlock x:Name="HintText" Text="Отвори видео файл или го плъзни тук"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           FontSize="18" Foreground="#FFAAAAAA"/>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="1" Margin="10,6,10,10">
+            <Slider x:Name="SeekBar" Minimum="0" Maximum="100"
+                    PreviewMouseLeftButtonDown="SeekBar_PreviewMouseLeftButtonDown"
+                    MouseMove="SeekBar_MouseMove"
+                    MouseLeftButtonUp="SeekBar_MouseLeftButtonUp"/>
+            <DockPanel Margin="0,6,0,0" LastChildFill="False">
+                <Button x:Name="OpenButton" Content="Отвори…" Padding="12,4" Click="OpenButton_Click"/>
+                <Button x:Name="PlayPauseButton" Content="▶ Пускане" Padding="12,4" Margin="8,0,0,0"
+                        IsEnabled="False" Click="PlayPauseButton_Click"/>
+                <Button Content="■ Стоп" Padding="12,4" Margin="8,0,0,0"
+                        IsEnabled="False" x:Name="StopButton" Click="StopButton_Click"/>
+                <TextBlock x:Name="TimeText" Text="00:00 / 00:00" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <TextBlock Text="Звук:" VerticalAlignment="Center"/>
+                    <Slider x:Name="VolumeBar" Width="110" Margin="6,0,0,0"
+                            Minimum="0" Maximum="100" Value="70" VerticalAlignment="Center"
+                            ValueChanged="VolumeBar_ValueChanged"/>
+                    <Button Content="Цял екран" Padding="10,4" Margin="10,0,0,0" Click="FullscreenButton_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </StackPanel>
+    </Grid>
+</Window>

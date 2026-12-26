@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "MDKCjnWl4/U=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Penko Zhivanov\\VideoPlayer\\VideoPlayer.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Penko Zhivanov\\.nuget\\packages\\libvlcsharp\\3.10.2\\libvlcsharp.3.10.2.nupkg.sha512",
+    "C:\\Users\\Penko Zhivanov\\.nuget\\packages\\libvlcsharp.wpf\\3.10.2\\libvlcsharp.wpf.3.10.2.nupkg.sha512",
+    "C:\\Users\\Penko Zhivanov\\.nuget\\packages\\videolan.libvlc.windows\\3.0.24\\videolan.libvlc.windows.3.0.24.nupkg.sha512"
+  ],
+  "logs": []
+}
